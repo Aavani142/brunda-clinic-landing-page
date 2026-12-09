@@ -1,4 +1,4 @@
-import { ArrowRight, Phone } from 'lucide-react'
+import { ArrowRight, Award, GraduationCap, Phone } from 'lucide-react'
 import { clinic } from '../data/clinic'
 import { images } from '../data/images'
 import Img from '../components/Img'
@@ -15,13 +15,13 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative flex h-[calc(100svh-8.875rem)] min-h-[28rem] sm:h-[calc(100svh-4.5rem)] sm:min-h-[30rem] flex-col overflow-hidden md:h-[calc(100svh-6.75rem)] lg:h-[calc(100svh-7.25rem)] lg:min-h-[32rem]"
+      className="relative flex bg-gradient-to-b from-paper/70 via-white to-white h-[calc(100svh-8.875rem)] min-h-[28rem] sm:h-[calc(100svh-4.5rem)] sm:min-h-[30rem] flex-col overflow-hidden md:h-[calc(100svh-6.75rem)] lg:h-[calc(100svh-7.25rem)] lg:min-h-[32rem]"
     >
       <div className="wrap grid min-h-0 flex-1 grid-rows-[auto_1fr] gap-[2.5svh] pb-[2.5svh] pt-[3svh] lg:grid-cols-12 lg:grid-rows-1 lg:gap-12 lg:py-[5svh]">
         {/* Copy */}
         <div className="flex flex-col justify-center lg:col-span-6 xl:col-span-5 xl:pr-2">
-          <p className="eyebrow flex items-center gap-3 text-[0.6875rem] text-teal-700 sm:text-xs">
-            <span className="h-px w-8 bg-teal-600" aria-hidden="true" />
+          <p className="eyebrow inline-flex w-fit items-center gap-2 rounded-full bg-teal-100/70 px-3 py-1.5 text-[0.6875rem] text-teal-800 sm:text-xs">
+            <span className="size-1.5 rounded-full bg-teal-600" aria-hidden="true" />
             Orthopaedics · Vijayanagar, Bengaluru
           </p>
 
@@ -67,17 +67,45 @@ export default function Hero() {
 
         {/* Image — takes whatever height is left, never pushes content off-screen */}
         <figure className="relative min-h-0 lg:col-span-6 xl:col-span-7 [@media(max-height:560px)_and_(max-width:1023px)]:hidden">
-          <div className="absolute inset-0 overflow-hidden rounded-[3px] bg-paper xl:-mr-[max(0px,calc((100vw-78rem)/2))] xl:rounded-none">
-            <Img
-              image={images.nagaraj}
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              alt="Dr. Nagaraj M, consultant orthopaedic surgeon at Brunda clinic, Vijayanagar"
-              className="size-full object-cover object-[50%_15%]"
+          <div className="relative mx-auto h-full w-full lg:mr-0 lg:max-w-[min(100%,calc((100svh-17rem)*0.82))]">
+            {/* Decorative backdrop */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-2 hidden rounded-[2rem] bg-gradient-to-br from-teal-100 via-paper to-paper-2 lg:block lg:translate-x-5 lg:translate-y-5"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/70 to-transparent px-4 pb-3 pt-10 text-xs text-white/90">
-              Dr. Nagaraj M · MS Orthopaedics (AIIMS), FIKS (UK), FIJR (Australia)
-            </figcaption>
+            <div className="absolute inset-0 overflow-hidden rounded-2xl bg-paper shadow-[0_30px_60px_-30px_rgba(8,21,42,0.45)] lg:rounded-3xl">
+              <Img
+                image={images.nagaraj}
+                priority
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                alt="Dr. Nagaraj M, consultant orthopaedic surgeon at Brunda clinic, Vijayanagar"
+                className="size-full object-cover object-[50%_18%]"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 via-navy-950/30 to-transparent px-4 pb-3.5 pt-12 text-white lg:px-6 lg:pb-5">
+                <span className="block font-serif text-lg leading-tight lg:text-2xl">Dr. Nagaraj M</span>
+                <span className="mt-0.5 block text-xs text-white/80 lg:text-sm">Consultant Orthopaedic Surgeon</span>
+              </figcaption>
+            </div>
+
+            {/* Floating credential badges (desktop) */}
+            <div className="absolute -left-10 top-[12%] hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_40px_-18px_rgba(8,21,42,0.4)] ring-1 ring-line-soft lg:flex">
+              <span className="grid size-10 place-items-center rounded-full bg-teal-100 text-teal-700">
+                <GraduationCap size={19} aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-navy-900">AIIMS-trained</span>
+                <span className="block text-xs text-muted">MS Orthopaedics</span>
+              </span>
+            </div>
+            <div className="absolute -left-14 bottom-[24%] hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_18px_40px_-18px_rgba(8,21,42,0.4)] ring-1 ring-line-soft xl:flex">
+              <span className="grid size-10 place-items-center rounded-full bg-[#fdf0e3] text-ember">
+                <Award size={19} aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-navy-900">FIKS (UK) · FIJR (Aus)</span>
+                <span className="block text-xs text-muted">Joint &amp; arthroscopy fellowships</span>
+              </span>
+            </div>
           </div>
         </figure>
       </div>

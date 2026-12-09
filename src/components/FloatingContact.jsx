@@ -11,7 +11,7 @@ function Tip({ children }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-[3px] bg-navy-950 px-3 py-1.5 text-xs font-medium text-white opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 md:block"
+      className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-lg bg-navy-950 px-3 py-1.5 text-xs font-medium text-white opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 md:block"
     >
       {children}
     </span>
@@ -45,7 +45,7 @@ export default function FloatingContact({ hidden = false }) {
           >
             <a
               href={clinic.phoneHref}
-              className="flex h-12 items-center justify-center gap-1.5 rounded-[3px] border border-navy-900/20 text-sm font-medium text-navy-900"
+              className="flex h-12 items-center justify-center gap-1.5 rounded-lg border border-navy-900/20 text-sm font-medium text-navy-900"
             >
               <Phone size={16} aria-hidden="true" /> Call
             </a>
@@ -53,7 +53,7 @@ export default function FloatingContact({ hidden = false }) {
               href={clinic.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-12 items-center justify-center gap-1.5 rounded-[3px] bg-[#1f9d55] text-sm font-medium text-white"
+              className="flex h-12 items-center justify-center gap-1.5 rounded-lg bg-[#1f9d55] text-sm font-medium text-white"
             >
               <WhatsAppIcon size={17} /> Chat
               <span className="sr-only">on WhatsApp (opens in a new tab)</span>
@@ -62,7 +62,7 @@ export default function FloatingContact({ hidden = false }) {
               type="button"
               aria-haspopup="dialog"
               onClick={() => openAppointment()}
-              className="flex h-12 items-center justify-center gap-1.5 rounded-[3px] bg-navy-900 text-sm font-medium text-white"
+              className="flex h-12 items-center justify-center gap-1.5 rounded-lg bg-navy-900 text-sm font-medium text-white"
             >
               <CalendarCheck size={16} aria-hidden="true" /> Book appointment
             </button>

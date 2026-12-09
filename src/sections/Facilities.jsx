@@ -80,14 +80,14 @@ export default function Facilities() {
 
         <div className="mt-14 grid grid-cols-6 gap-3 sm:gap-4 lg:mt-20">
           {photos.map((p, i) => (
-            <Reveal as="figure" key={p.caption} delay={(i % 3) * 0.05} className={`group relative overflow-hidden bg-paper ${p.className}`}>
+            <Reveal as="figure" key={p.caption} delay={(i % 3) * 0.05} className={`group relative overflow-hidden rounded-2xl bg-paper ${p.className}`}>
               <Img
                 image={p.image}
                 sizes={p.sizes}
                 alt={p.alt}
                 className="size-full object-cover transition-transform duration-[1.2s] ease-out-soft group-hover:scale-[1.025]"
               />
-              <figcaption className="absolute bottom-0 left-0 bg-white/95 px-3 py-1.5 text-xs font-medium text-navy-900 sm:px-4 sm:py-2">
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-navy-900 sm:px-4 sm:py-2">
                 {p.caption}
               </figcaption>
             </Reveal>

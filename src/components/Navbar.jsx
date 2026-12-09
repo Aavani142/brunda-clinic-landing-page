@@ -105,7 +105,7 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
               <Phone size={16} aria-hidden="true" className="text-teal-700" />
               {clinic.phoneDisplay}
             </a>
-            <AppointmentButton className="hidden sm:inline-flex" />
+            <AppointmentButton className="max-sm:hidden" />
             <button
               ref={menuButtonRef}
               type="button"
@@ -150,7 +150,7 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
                 <AppointmentButton size="lg" className="w-full" onClick={() => setMenuOpen(false)} />
                 <a
                   href={clinic.phoneHref}
-                  className="flex h-13 items-center justify-center gap-2 rounded-[3px] border border-navy-900/25 font-medium text-navy-900"
+                  className="flex h-13 items-center justify-center gap-2 rounded-lg border border-navy-900/25 font-medium text-navy-900"
                 >
                   <Phone size={17} aria-hidden="true" /> Call {clinic.phoneDisplay}
                 </a>

@@ -44,7 +44,7 @@ export default function About() {
 
         <div className="mt-20 grid gap-12 md:grid-cols-2 md:items-center md:gap-16 lg:mt-28">
           <Reveal>
-            <div className="aspect-[4/3] overflow-hidden bg-paper">
+            <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-paper">
               <Img
                 image={images.anatomy}
                 sizes="(min-width: 768px) 45vw, 100vw"

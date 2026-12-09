@@ -1,142 +1,89 @@
-import { useRef } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-import { countTreatments, specialities } from '../data/treatments'
+import { Activity, ArrowRight, Baby, Bone, HeartPulse, Scan } from 'lucide-react'
+import { specialities } from '../data/treatments'
 import Reveal from '../components/Reveal'
 import AppointmentButton from '../components/appointment/AppointmentButton'
 import { useAppointment } from '../components/appointment/AppointmentContext'
 
-export default function Treatments({ activeTab, setActiveTab }) {
-  const { openAppointment } = useAppointment()
-  const tabRefs = useRef({})
-  const current = specialities.find((s) => s.id === activeTab) ?? specialities[0]
+const groupIcons = {
+  Arthroscopy: Scan,
+  'Joint replacement': Bone,
+  'Trauma & fracture care': HeartPulse,
+  'Spine, sports & joint conditions': Activity,
+  'Children & deformity': Baby,
+}
 
-  const onKeyDown = (e) => {
-    const i = specialities.findIndex((s) => s.id === current.id)
-    let next = null
-    if (e.key === 'ArrowRight') next = specialities[(i + 1) % specialities.length]
-    if (e.key === 'ArrowLeft') next = specialities[(i - 1 + specialities.length) % specialities.length]
-    if (e.key === 'Home') next = specialities[0]
-    if (e.key === 'End') next = specialities[specialities.length - 1]
-    if (next) {
-      e.preventDefault()
-      setActiveTab(next.id)
-      tabRefs.current[next.id]?.focus()
-    }
-  }
+export default function Treatments() {
+  const { openAppointment } = useAppointment()
+  const ortho = specialities[0]
 
   return (
-    <section id="treatments" aria-labelledby="treatments-title" className="py-20 sm:py-24 lg:py-32">
+    <section id="treatments" aria-labelledby="treatments-title" className="bg-paper py-20 sm:py-24 lg:py-28">
       <div className="wrap">
-        <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-teal-700">Treatments &amp; services</p>
-            <h2 id="treatments-title" className="mt-4 text-[2.2rem] leading-[1.1] text-navy-900 sm:text-5xl">
-              Orthopaedic treatments
-            </h2>
-            <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
-              An overview of the conditions and procedures handled by Dr. Nagaraj M. Your doctor will explain
-              which options suit you after an examination.
-            </p>
-          </div>
-
-          {specialities.length > 1 && (
-          <div
-            role="tablist"
-            aria-label="Choose a speciality"
-            className="flex border-b border-line lg:col-span-5 lg:justify-end"
-            onKeyDown={onKeyDown}
-          >
-            {specialities.map((s) => {
-              const selected = s.id === current.id
-              return (
-                <button
-                  key={s.id}
-                  ref={(el) => (tabRefs.current[s.id] = el)}
-                  role="tab"
-                  id={`tab-${s.id}`}
-                  aria-selected={selected}
-                  aria-controls={`panel-${s.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveTab(s.id)}
-                  className={`relative -mb-px flex-1 border-b-2 px-2 pb-4 pt-2 text-left transition-colors lg:flex-none lg:px-6 ${
-                    selected ? 'border-navy-900 text-navy-900' : 'border-transparent text-navy-900/50 hover:text-navy-900'
-                  }`}
-                >
-                  <span className="block font-serif text-2xl sm:text-[1.7rem]">{s.name}</span>
-                  <span className="mt-0.5 block text-xs tabular-nums text-muted">
-                    {countTreatments(s)} treatments · {s.longName}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-          )}
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow text-teal-700">Treatments &amp; services</p>
+          <h2 id="treatments-title" className="mt-4 text-[2.2rem] leading-[1.1] text-navy-900 sm:text-5xl">
+            Orthopaedic treatments
+          </h2>
+          <p className="mt-5 text-[1.0625rem] leading-relaxed text-muted">
+            Conditions and procedures handled by Dr. Nagaraj M. Tap any treatment to enquire — the doctor will
+            explain which options suit you after an examination.
+          </p>
         </Reveal>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={current.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-12 focus-visible:outline-offset-8 lg:mt-16"
-          >
-            <div className="space-y-14 lg:space-y-16">
-              {current.groups.map((g, gi) => (
-                <div key={g.title} className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-                  <div className="lg:col-span-3">
-                    <div className="lg:sticky lg:top-32">
-                      <p className="text-xs font-semibold tabular-nums text-teal-700">
-                        {String(gi + 1).padStart(2, '0')}
-                      </p>
-                      <h3 className="mt-2 text-[1.6rem] leading-tight text-navy-900">{g.title}</h3>
-                      {g.note && <p className="mt-2 text-sm leading-relaxed text-muted">{g.note}</p>}
-                    </div>
+        <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {ortho.groups.map((g, i) => {
+            const Icon = groupIcons[g.title] ?? Bone
+            return (
+              <Reveal
+                key={g.title}
+                delay={(i % 3) * 0.05}
+                className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_1px_0_rgba(8,21,42,0.04)] ring-1 ring-line-soft transition-shadow hover:shadow-[0_24px_50px_-28px_rgba(8,21,42,0.35)] sm:p-7"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-teal-100 text-teal-700">
+                    <Icon size={21} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-sans text-lg font-semibold leading-snug tracking-normal text-navy-900">{g.title}</h3>
+                    <p className="text-xs text-muted">{g.items.length} treatments</p>
                   </div>
-                  <ul className="grid border-t border-line sm:grid-cols-2 sm:gap-x-10 lg:col-span-9">
-                    {g.items.map((t) => (
-                      <li key={t.name} className="border-b border-line-soft">
-                        <button
-                          type="button"
-                          aria-haspopup="dialog"
-                          onClick={() => openAppointment()}
-                          className="group flex w-full items-start justify-between gap-4 py-5 text-left"
-                        >
-                          <span>
-                            <span className="block text-[1.0625rem] font-medium leading-snug text-navy-900 transition-colors group-hover:text-teal-700">
-                              {t.name}
-                            </span>
-                            <span className="mt-1.5 block text-[0.9375rem] leading-relaxed text-muted">{t.desc}</span>
-                          </span>
-                          <ArrowUpRight
-                            size={17}
-                            aria-hidden="true"
-                            className="mt-1 shrink-0 text-navy-900/25 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal-700"
-                          />
-                          <span className="sr-only">— enquire about this treatment</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-              ))}
-            </div>
+                {g.note && <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{g.note}</p>}
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {g.items.map((t) => (
+                    <li key={t.name}>
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        title={t.desc}
+                        onClick={() => openAppointment()}
+                        className="rounded-full border border-line bg-white px-3 py-1.5 text-left text-[0.8125rem] leading-snug text-navy-900 transition-colors hover:border-teal-600 hover:bg-teal-100/50 hover:text-teal-800"
+                      >
+                        {t.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )
+          })}
 
-            <div className="mt-16 flex flex-col gap-6 border border-line bg-paper px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-              <div>
-                <p className="font-serif text-2xl text-navy-900">Not sure which treatment you need?</p>
-                <p className="mt-1.5 text-[0.9375rem] text-muted">
-                  Book a consultation with {current.doctor} — diagnosis comes first.
-                </p>
-              </div>
-              <AppointmentButton className="shrink-0">
-                Book an orthopaedic consultation
-              </AppointmentButton>
+          {/* CTA card */}
+          <Reveal
+            delay={0.1}
+            className="flex flex-col justify-between rounded-2xl bg-navy-900 p-6 text-white sm:p-7"
+          >
+            <div>
+              <p className="font-serif text-[1.75rem] leading-tight">Not sure which treatment you need?</p>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/70">
+                Book a consultation with Dr. Nagaraj M — diagnosis comes first.
+              </p>
             </div>
-          </motion.div>
-        </AnimatePresence>
+            <AppointmentButton variant="light" size="lg" className="mt-8 w-full">
+              Book a consultation <ArrowRight size={17} aria-hidden="true" />
+            </AppointmentButton>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

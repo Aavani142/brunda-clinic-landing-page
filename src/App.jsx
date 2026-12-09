@@ -17,14 +17,13 @@ import Footer from './sections/Footer'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [treatmentTab, setTreatmentTab] = useState('ortho')
 
   return (
     <MotionConfig reducedMotion="user">
       <AppointmentProvider>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-[3px] focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
@@ -34,7 +33,7 @@ export default function App() {
           <TrustStrip />
           <About />
           <Doctors />
-          <Treatments activeTab={treatmentTab} setActiveTab={setTreatmentTab} />
+          <Treatments />
           <WhyBrunda />
           <Facilities />
           <Faq />

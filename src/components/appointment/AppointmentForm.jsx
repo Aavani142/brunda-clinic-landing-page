@@ -16,7 +16,7 @@ import { track } from '../../lib/track'
 const EMPTY = { name: '', phone: '', email: '', message: '' }
 
 const inputBase =
-  'block w-full rounded-[3px] border bg-white px-3.5 py-3 text-[0.9375rem] text-ink placeholder:text-muted/60 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-600/25'
+  'block w-full rounded-lg border bg-white px-3.5 py-3 text-[0.9375rem] text-ink placeholder:text-muted/60 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-600/25'
 const inputState = (error) =>
   error ? 'border-red-700/70 focus:border-red-700' : 'border-line hover:border-navy-900/30 focus:border-teal-600'
 
@@ -158,7 +158,7 @@ export default function AppointmentForm({ onClose }) {
 
         <figure className="mt-5">
           <figcaption className="eyebrow mb-2 text-muted">Message preview</figcaption>
-          <pre className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-[3px] border border-line-soft bg-paper px-4 py-3.5 font-sans text-[0.8125rem] leading-relaxed text-navy-900">
+          <pre className="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-line-soft bg-paper px-4 py-3.5 font-sans text-[0.8125rem] leading-relaxed text-navy-900">
             {result.message}
           </pre>
         </figure>
@@ -246,7 +246,7 @@ export default function AppointmentForm({ onClose }) {
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} className="px-5 pb-6 pt-5 sm:px-8 sm:pb-8">
       {errorCount > 1 && (
-        <p className="mb-5 rounded-[3px] border border-red-800/20 bg-red-50 px-3.5 py-2.5 text-sm text-red-900" role="status">
+        <p className="mb-5 rounded-lg border border-red-800/20 bg-red-50 px-3.5 py-2.5 text-sm text-red-900" role="status">
           Please check the {errorCount} highlighted fields.
         </p>
       )}

@@ -5,7 +5,7 @@ import AppointmentButton from '../components/appointment/AppointmentButton'
 
 export default function Doctors() {
   return (
-    <section id="doctors" aria-labelledby="doctors-title" className="bg-paper py-20 sm:py-24 lg:py-32">
+    <section id="doctors" aria-labelledby="doctors-title" className="bg-white py-20 sm:py-24 lg:py-32">
       <div className="wrap">
         <Reveal className="flex flex-col justify-between gap-6 border-b border-line pb-10 md:flex-row md:items-end">
           <div>
@@ -30,7 +30,7 @@ export default function Doctors() {
               >
                 <Reveal className={`md:col-span-5 lg:col-span-4 ${flip ? 'md:order-2 md:col-start-8 lg:col-start-9' : ''}`}>
                   <div className="relative mx-auto max-w-sm md:max-w-none">
-                    <div className="aspect-[4/5] overflow-hidden bg-paper-2">
+                    <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-paper-2 shadow-[0_30px_60px_-34px_rgba(8,21,42,0.5)]">
                       <Img
                         image={d.image}
                         sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 90vw"
@@ -38,10 +38,6 @@ export default function Doctors() {
                         className="size-full object-cover object-top"
                       />
                     </div>
-                    <span
-                      className={`absolute -bottom-3 h-12 w-px bg-teal-600 ${flip ? '-left-3 md:-left-4' : '-right-3 md:-right-4'}`}
-                      aria-hidden="true"
-                    />
                   </div>
                 </Reveal>
 
