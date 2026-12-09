@@ -52,7 +52,7 @@ const photos = [
 
 export default function Facilities() {
   return (
-    <section id="clinic" aria-labelledby="clinic-title" className="py-20 sm:py-24 lg:py-32">
+    <section id="clinic" aria-labelledby="clinic-title" className="bg-white py-20 sm:py-24 lg:py-28">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">

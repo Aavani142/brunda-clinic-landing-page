@@ -15,11 +15,11 @@ const points = [
 /** Credentials band directly below the hero — quick trust for ad visitors. */
 export default function TrustStrip() {
   return (
-    <section aria-label="Doctor credentials" className="border-b border-line bg-white text-navy-900">
-      <ul className="wrap grid grid-cols-2 gap-x-4 gap-y-6 py-7 lg:grid-cols-4 lg:gap-8 lg:py-8">
+    <section aria-label="Doctor credentials" className="bg-white text-navy-900">
+      <ul className="wrap grid grid-cols-2 gap-3 py-6 sm:gap-4 lg:grid-cols-4 lg:py-8">
         {points.map(({ icon: Icon, title, sub }) => (
-          <li key={title} className="flex items-start gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-paper text-teal-700">
+          <li key={title} className="flex items-start gap-3 rounded-2xl bg-paper p-4 ring-1 ring-line-soft">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-teal-700 shadow-[0_6px_16px_-8px_rgba(31,91,216,0.45)]">
               <Icon size={17} aria-hidden="true" />
             </span>
             <span>

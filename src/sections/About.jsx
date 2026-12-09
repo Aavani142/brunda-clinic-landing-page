@@ -1,77 +1,69 @@
-import { ArrowRight } from 'lucide-react'
+import { Accessibility, Activity, Bone, Dumbbell, Footprints, Hand, PersonStanding, ShieldPlus } from 'lucide-react'
 import { images } from '../data/images'
 import Img from '../components/Img'
 import Reveal from '../components/Reveal'
+import AppointmentButton from '../components/appointment/AppointmentButton'
 
 const conditions = [
-  'Knee & hip pain',
-  'Ligament & meniscus tears',
-  'Shoulder injuries & dislocation',
-  'Sports injuries',
-  'Fractures',
-  'Arthritis',
-  'Back & spine problems',
-  'Heel & elbow pain',
+  { icon: Bone, label: 'Knee & hip pain' },
+  { icon: Activity, label: 'Ligament & meniscus tears' },
+  { icon: Hand, label: 'Shoulder injuries' },
+  { icon: Dumbbell, label: 'Sports injuries' },
+  { icon: ShieldPlus, label: 'Fractures' },
+  { icon: Accessibility, label: 'Arthritis' },
+  { icon: PersonStanding, label: 'Back & spine problems' },
+  { icon: Footprints, label: 'Heel & elbow pain' },
 ]
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="py-20 sm:py-24 lg:py-32">
-      <div className="wrap">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <p className="eyebrow text-teal-700">Orthopaedics at Brunda</p>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-              17th Cross Road, MC Layout, Vijayanagar, Bengaluru.
-            </p>
-          </Reveal>
-          <Reveal className="lg:col-span-8" delay={0.05}>
-            <h2 id="about-title" className="text-[2rem] leading-[1.15] text-navy-900 sm:text-[2.6rem] lg:text-[2.9rem]">
-              Bone, joint and spine care with a simple aim: accurate diagnosis, honest advice and a clear plan.
-            </h2>
-            <div className="mt-8 grid gap-6 text-[1.0625rem] leading-relaxed text-muted sm:grid-cols-2 sm:gap-10">
-              <p>
-                Patients are seen by Dr. Nagaraj M, an AIIMS-trained orthopaedic surgeon with fellowships in joint
-                replacement and arthroscopy from the UK and Australia.
-              </p>
-              <p>
-                Whether it is a sports injury, a fracture or long-standing knee pain, the approach is the same:
-                listen, examine carefully and explain every option before treatment.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="mt-20 grid gap-12 md:grid-cols-2 md:items-center md:gap-16 lg:mt-28">
-          <Reveal>
-            <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-paper">
+    <section id="about" aria-labelledby="about-title" className="bg-white py-20 sm:py-24 lg:py-28">
+      <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <Reveal className="lg:col-span-5">
+          <div className="relative">
+            <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper shadow-[0_30px_60px_-34px_rgba(15,37,71,0.45)] sm:aspect-[4/3] lg:aspect-[4/5]">
               <Img
-                image={images.anatomy}
-                sizes="(min-width: 768px) 45vw, 100vw"
-                alt="Anatomical models of the knee, spine and pelvis on a counter at Brunda clinic"
+                image={images.consultation}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                alt="Consultation room at Brunda clinic, Vijayanagar"
                 className="size-full object-cover"
               />
             </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h3 className="text-[1.9rem] leading-tight text-navy-900 sm:text-[2.2rem]">Common reasons to visit</h3>
-            <ul className="mt-6 grid gap-x-8 border-t border-line sm:grid-cols-2">
-              {conditions.map((c) => (
-                <li key={c} className="flex items-baseline gap-3 border-b border-line-soft py-3.5 text-[1rem] text-navy-900">
-                  <span className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-teal-600" aria-hidden="true" />
-                  {c}
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#treatments"
-              className="group mt-8 inline-flex items-center gap-2 border-b border-navy-900/25 pb-1 text-[0.9375rem] font-medium text-navy-900 transition-colors hover:border-teal-600"
-            >
-              View all treatments
-              <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-            </a>
-          </Reveal>
-        </div>
+            <div className="absolute -bottom-5 right-5 rounded-2xl bg-white px-5 py-4 shadow-[0_18px_40px_-18px_rgba(15,37,71,0.4)] sm:right-8">
+              <p className="text-xs text-muted">Consultations</p>
+              <p className="text-[0.9375rem] font-semibold text-navy-900">Mon – Sat, 6 – 9 PM</p>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.06} className="lg:col-span-7">
+          <p className="eyebrow text-teal-700">Conditions we treat</p>
+          <h2 id="about-title" className="mt-3 text-[2rem] leading-[1.12] text-navy-900 sm:text-[2.6rem]">
+            Bone, joint &amp; spine care with a clear plan
+          </h2>
+          <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
+            Every visit starts with a careful examination. Dr. Nagaraj explains all your options, including
+            non-surgical ones, before treatment.
+          </p>
+
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {conditions.map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="flex flex-col items-start gap-3 rounded-2xl bg-paper p-4 ring-1 ring-line-soft transition hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_16px_30px_-18px_rgba(31,91,216,0.45)]"
+              >
+                <span className="grid size-10 place-items-center rounded-xl bg-white text-teal-700 shadow-[0_6px_16px_-8px_rgba(31,91,216,0.45)]">
+                  <Icon size={19} aria-hidden="true" />
+                </span>
+                <span className="text-[0.875rem] font-semibold leading-snug text-navy-900">{label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <AppointmentButton size="lg" className="mt-8 max-sm:w-full">
+            Book a consultation
+          </AppointmentButton>
+        </Reveal>
       </div>
     </section>
   )

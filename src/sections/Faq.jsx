@@ -8,7 +8,7 @@ import Reveal from '../components/Reveal'
 function Item({ q, a, open, onToggle }) {
   const id = useId()
   return (
-    <li className="border-b border-line">
+    <li className="mb-3 rounded-2xl bg-white px-5 shadow-[0_1px_2px_rgba(15,37,71,0.04)] ring-1 ring-line-soft sm:px-6">
       <h3 className="font-sans text-base tracking-normal">
         <button
           type="button"
@@ -16,7 +16,7 @@ function Item({ q, a, open, onToggle }) {
           aria-expanded={open}
           aria-controls={`${id}-a`}
           onClick={onToggle}
-          className="group flex w-full items-start justify-between gap-6 py-6 text-left text-[1.0625rem] font-medium leading-snug text-navy-900 sm:text-lg"
+          className="group flex w-full items-start justify-between gap-6 py-5 text-left text-[1.0625rem] font-medium leading-snug text-navy-900 sm:text-lg"
         >
           {q}
           <span
@@ -41,7 +41,7 @@ function Item({ q, a, open, onToggle }) {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="max-w-2xl pb-7 pr-12 text-[1rem] leading-relaxed text-muted">{a}</p>
+            <p className="max-w-2xl pb-6 pr-10 text-[1rem] leading-relaxed text-muted">{a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -52,7 +52,7 @@ function Item({ q, a, open, onToggle }) {
 export default function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section id="faq" aria-labelledby="faq-title" className="py-20 sm:py-24 lg:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="bg-paper py-20 sm:py-24 lg:py-28">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow text-teal-700">FAQ</p>
@@ -68,7 +68,7 @@ export default function Faq() {
           </p>
         </Reveal>
         <Reveal delay={0.05} className="lg:col-span-8">
-          <ul className="border-t border-line">
+          <ul>
             {faqs.map((f, i) => (
               <Item key={f.q} {...f} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
             ))}

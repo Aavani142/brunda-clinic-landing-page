@@ -41,7 +41,7 @@ function LazyMap() {
 export default function Visit() {
   const a = clinic.address
   return (
-    <section id="visit" aria-labelledby="visit-title" className="bg-paper py-20 sm:py-24 lg:py-28">
+    <section id="visit" aria-labelledby="visit-title" className="bg-white py-20 sm:py-24 lg:py-28">
       <div className="wrap">
         <Reveal>
           <p className="eyebrow text-teal-700">Visit the clinic</p>
@@ -50,7 +50,7 @@ export default function Visit() {
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid overflow-hidden border border-line bg-white lg:grid-cols-12">
+        <div className="mt-12 grid overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_60px_-40px_rgba(15,37,71,0.35)] ring-1 ring-line-soft lg:grid-cols-12">
           <div className="order-2 lg:order-1 lg:col-span-7">
             <LazyMap />
           </div>

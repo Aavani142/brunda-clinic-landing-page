@@ -38,15 +38,15 @@ const reasons = [
 
 export default function WhyBrunda() {
   return (
-    <section aria-labelledby="why-title" className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-24 lg:py-28">
+    <section aria-labelledby="why-title" className="relative overflow-hidden bg-paper py-20 sm:py-24 lg:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-teal-600/20 blur-3xl"
+        className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-[#d6e7ff]/60 blur-3xl"
       />
       <div className="wrap relative">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow text-teal-300">Why Brunda</p>
-          <h2 id="why-title" className="mt-4 text-[2.2rem] leading-[1.1] sm:text-5xl">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow text-teal-700">Why Brunda</p>
+          <h2 id="why-title" className="mt-3 text-[2.2rem] leading-[1.1] text-navy-900 sm:text-5xl">
             Specialist training, close to where you live.
           </h2>
         </Reveal>
@@ -57,13 +57,13 @@ export default function WhyBrunda() {
               as="li"
               key={title}
               delay={(i % 3) * 0.05}
-              className="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 transition-colors hover:bg-white/[0.09] sm:p-7"
+              className="rounded-[1.75rem] bg-white p-6 shadow-[0_1px_2px_rgba(15,37,71,0.04),0_20px_40px_-30px_rgba(15,37,71,0.35)] transition hover:-translate-y-0.5 sm:p-7"
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-teal-300/15 text-teal-300">
+              <span className="grid size-12 place-items-center rounded-2xl bg-teal-100 text-teal-700">
                 <Icon size={21} aria-hidden="true" />
               </span>
-              <h3 className="mt-5 font-sans text-lg font-semibold tracking-normal">{title}</h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/70">{body}</p>
+              <h3 className="mt-5 font-sans text-lg font-semibold tracking-normal text-navy-900">{title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{body}</p>
             </Reveal>
           ))}
         </ul>

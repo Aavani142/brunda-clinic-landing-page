@@ -4,30 +4,30 @@
 /* ------------------------------------------------------------------
    Brunda design tokens
    Palette is derived from the clinic logo (navy figure, teal profile,
-   orange joint highlight) and softened with warm paper neutrals.
+   orange joint highlight): soft, light medical blues.
 ------------------------------------------------------------------- */
 @theme {
   --font-serif: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f4f6f9;
-  --color-paper-2: #e8ecf1;
-  --color-line: #dde3ea;
-  --color-line-soft: #e9edf2;
+  --color-paper: #f2f7fe;
+  --color-paper-2: #e3eefc;
+  --color-line: #d8e4f3;
+  --color-line-soft: #e7eff9;
 
-  --color-ink: #0d1f3a;
-  --color-muted: #5b6676;
+  --color-ink: #0f2547;
+  --color-muted: #5a6b85;
 
-  --color-navy-950: #08152a;
-  --color-navy-900: #0d1f3a;
-  --color-navy-800: #142c52;
-  --color-navy-700: #1d3d74;
+  --color-navy-950: #0a1b36;
+  --color-navy-900: #0f2547;
+  --color-navy-800: #163463;
+  --color-navy-700: #1f4a8a;
 
-  --color-teal-800: #0c5a5e;
-  --color-teal-700: #0f6e73;
-  --color-teal-600: #148189;
-  --color-teal-300: #7cc4c4;
-  --color-teal-100: #dcecea;
+  --color-teal-800: #1a48b8;
+  --color-teal-700: #1f5bd8;
+  --color-teal-600: #2f6fe6;
+  --color-teal-300: #9cc2ff;
+  --color-teal-100: #e1edff;
 
   --color-ember: #d9791f;
 
