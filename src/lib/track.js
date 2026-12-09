@@ -35,19 +35,16 @@ export function initTracking() {
       const a = e.target.closest?.('a[href]')
       if (!a || a.dataset.track === 'off') return
       const href = a.getAttribute('href')
-      if (href.startsWith('tel:')) {
-        window.dataLayer = window.dataLayer || []
-        window.dataLayer.push({ event: 'brunda_phone_click' })
-        track('call')
-      } else if (/wa\.me|wa\.link|whatsapp\.com/.test(href)) track('whatsapp')
+      if (href.startsWith('tel:')) track('phone_click')
+      else if (/wa\.me|wa\.link|whatsapp\.com/.test(href)) track('whatsapp')
     },
     { capture: true },
   )
 }
 
-const META_EVENTS = { lead: 'Lead', call: 'Contact', whatsapp: 'Contact', book_open: 'InitiateCheckout' }
+const META_EVENTS = { lead: 'Lead', phone_click: 'Contact', whatsapp: 'Contact', book_open: 'InitiateCheckout' }
 
-/** type: 'lead' | 'call' | 'whatsapp' | 'book_open' */
+/** type: 'lead' | 'phone_click' | 'whatsapp' | 'book_open' */
 export function track(type, params = {}) {
   try {
     window.dataLayer?.push({ event: `brunda_${type}`, ...params })
