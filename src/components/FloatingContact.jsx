@@ -37,6 +37,10 @@ export default function FloatingContact({ hidden = false }) {
               title="WhatsApp Brunda clinic"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                window.dataLayer = window.dataLayer || []
+                window.dataLayer.push({ event: 'brunda_whatsapp_button_click' })
+              }}
               className="grid size-12 place-items-center rounded-full bg-[#1fae5b] text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)] transition-transform hover:scale-105"
             >
               <WhatsAppIcon size={19} />

@@ -54,6 +54,8 @@ export default function AppointmentForm({ onClose }) {
   const uid = useId()
   const id = (f) => `${uid}-${f}`
   const formRef = useRef(null)
+  const submitInProgressRef = useRef(false)
+  const whatsappOpenEventSentRef = useRef(false)
 
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
@@ -66,7 +68,7 @@ export default function AppointmentForm({ onClose }) {
 
   // Move focus to the status heading whenever the post-submit stage changes.
   useEffect(() => {
-    if (stage === 'ready' || stage === 'opened' || stage === 'error') statusHeadingRef.current?.focus()
+    if (stage === 'ready' || stage === 'opened' || stage === 'blocked' || stage === 'error') statusHeadingRef.current?.focus()
   }, [stage])
 
   const update = (field, value) => {
@@ -82,11 +84,27 @@ export default function AppointmentForm({ onClose }) {
     setErrors((e) => ({ ...e, [field]: validateField(field, values) }))
   }
 
+  const openWhatsAppTab = (url) => {
+    const whatsappTab = window.open('', '_blank')
+    if (!whatsappTab) return false
+
+    whatsappTab.opener = null
+    whatsappTab.location.replace(url)
+    if (!whatsappOpenEventSentRef.current) {
+      window.dataLayer = window.dataLayer || []
+      window.dataLayer.push({ event: 'brunda_appointment_whatsapp_open' })
+      whatsappOpenEventSentRef.current = true
+    }
+    return true
+  }
+
   const describedBy = (field, hasHint) =>
     errors[field] ? `${id(field)}-error` : hasHint ? `${id(field)}-hint` : undefined
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    if (submitInProgressRef.current) return
+
     const found = validateAll(values)
     setErrors(found)
     setTouched(Object.fromEntries(FIELD_ORDER.map((f) => [f, true])))
@@ -96,16 +114,22 @@ export default function AppointmentForm({ onClose }) {
       el?.focus()
       return
     }
+
+    submitInProgressRef.current = true
     // Submit opens WhatsApp straight away (must run inside the click, or browsers block the new tab).
     try {
       const message = buildWhatsAppMessage(values)
       const url = buildWhatsAppUrl(message)
       setResult({ message, url })
       track('lead')
-      const win = window.open(url, '_blank', 'noopener')
-      if (!win) window.location.href = url
+      if (!openWhatsAppTab(url)) {
+        submitInProgressRef.current = false
+        setStage('blocked')
+        return
+      }
       setStage('opened')
     } catch (err) {
+      submitInProgressRef.current = false
       console.error(err)
       setStage('error')
     }
@@ -121,8 +145,9 @@ export default function AppointmentForm({ onClose }) {
   }
 
   // ---------- Post-submit states ----------
-  if (stage === 'ready' || stage === 'opened') {
+  if (stage === 'ready' || stage === 'opened' || stage === 'blocked') {
     const opened = stage === 'opened'
+    const blocked = stage === 'blocked'
     return (
       <div className="px-5 pb-6 pt-6 sm:px-8 sm:pb-8" aria-live="polite">
         <div className="flex items-start gap-3">
@@ -136,7 +161,7 @@ export default function AppointmentForm({ onClose }) {
           </span>
           <div>
             <h3 className="font-sans text-lg font-semibold tracking-normal text-navy-900" tabIndex={-1} ref={statusHeadingRef}>
-              {opened ? 'Now press Send in WhatsApp' : 'Your enquiry is ready to send'}
+              {opened ? 'Now press Send in WhatsApp' : blocked ? 'WhatsApp was blocked' : 'Your enquiry is ready to send'}
             </h3>
             <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">
               {opened ? (
@@ -144,6 +169,11 @@ export default function AppointmentForm({ onClose }) {
                   WhatsApp should have opened with your details filled in. <strong className="font-semibold text-navy-900">Your enquiry
                   reaches the clinic only after you press Send.</strong> The clinic will reply to confirm an available time —
                   your appointment is not booked until then.
+                </>
+              ) : blocked ? (
+                <>
+                  Your browser blocked the new tab. Allow pop-ups for this site and try again below. Your details are still here;
+                  no WhatsApp message has been sent.
                 </>
               ) : (
                 <>
@@ -169,14 +199,19 @@ export default function AppointmentForm({ onClose }) {
             target="_blank"
             rel="noopener noreferrer"
             data-track="off"
-            onClick={() => {
-              if (!opened) track('lead')
-              setStage('opened')
+            onClick={(e) => {
+              e.preventDefault()
+              try {
+                setStage(openWhatsAppTab(result.url) ? 'opened' : 'blocked')
+              } catch (err) {
+                console.error(err)
+                setStage('error')
+              }
             }}
             className={buttonClass({ variant: 'teal', size: 'lg', className: 'w-full sm:w-auto' })}
           >
             <WhatsAppIcon size={18} />
-            {opened ? 'Open WhatsApp again' : 'Open WhatsApp'}
+            {opened ? 'Open WhatsApp again' : blocked ? 'Try WhatsApp again' : 'Open WhatsApp'}
           </a>
           <button
             type="button"
