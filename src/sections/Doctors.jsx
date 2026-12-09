@@ -5,7 +5,7 @@ import AppointmentButton from '../components/appointment/AppointmentButton'
 
 export default function Doctors() {
   return (
-    <section id="doctors" aria-labelledby="doctors-title" className="bg-white py-20 sm:py-24 lg:py-32">
+    <section id="doctors" aria-labelledby="doctors-title" className="bg-paper py-20 sm:py-24 lg:py-32">
       <div className="wrap">
         <Reveal className="flex flex-col justify-between gap-6 border-b border-line pb-10 md:flex-row md:items-end">
           <div>
