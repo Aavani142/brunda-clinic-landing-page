@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { AlertCircle, ArrowLeft, Check, Copy, LoaderCircle, Phone } from 'lucide-react'
+import { AlertCircle, ArrowLeft, Check, Copy, Phone } from 'lucide-react'
 import { WhatsAppIcon } from '../BrandIcons'
 import { buttonClass } from '../../lib/buttonClass'
 import { clinic } from '../../data/clinic'
@@ -58,7 +58,7 @@ export default function AppointmentForm({ onClose }) {
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
-  // form → processing → ready → opened  (or error)
+  // form → opened  (or error)
   const [stage, setStage] = useState('form')
   const [result, setResult] = useState({ url: '', message: '' })
   const [copied, setCopied] = useState('idle')
@@ -96,19 +96,19 @@ export default function AppointmentForm({ onClose }) {
       el?.focus()
       return
     }
-    setStage('processing')
-    // Brief processing state so the transition is perceptible and double-submits are avoided.
-    window.setTimeout(() => {
-      try {
-        const message = buildWhatsAppMessage(values)
-        const url = buildWhatsAppUrl(message)
-        setResult({ message, url })
-        setStage('ready')
-      } catch (err) {
-        console.error(err)
-        setStage('error')
-      }
-    }, 450)
+    // Submit opens WhatsApp straight away (must run inside the click, or browsers block the new tab).
+    try {
+      const message = buildWhatsAppMessage(values)
+      const url = buildWhatsAppUrl(message)
+      setResult({ message, url })
+      track('lead')
+      const win = window.open(url, '_blank', 'noopener')
+      if (!win) window.location.href = url
+      setStage('opened')
+    } catch (err) {
+      console.error(err)
+      setStage('error')
+    }
   }
 
   const copyMessage = async () => {
@@ -241,18 +241,17 @@ export default function AppointmentForm({ onClose }) {
   }
 
   // ---------- Form ----------
-  const busy = stage === 'processing'
   const errorCount = Object.values(errors).filter(Boolean).length
 
   return (
-    <form ref={formRef} noValidate onSubmit={handleSubmit} className="px-5 pb-6 pt-5 sm:px-8 sm:pb-8" aria-busy={busy}>
+    <form ref={formRef} noValidate onSubmit={handleSubmit} className="px-5 pb-6 pt-5 sm:px-8 sm:pb-8">
       {errorCount > 1 && (
         <p className="mb-5 rounded-[3px] border border-red-800/20 bg-red-50 px-3.5 py-2.5 text-sm text-red-900" role="status">
           Please check the {errorCount} highlighted fields.
         </p>
       )}
 
-      <fieldset disabled={busy} className="grid gap-5 sm:grid-cols-2">
+      <fieldset className="grid gap-5 sm:grid-cols-2">
         <legend className="sr-only">Patient details</legend>
 
         <Field id={id('name')} label="Patient name" required error={errors.name}>
@@ -334,25 +333,11 @@ export default function AppointmentForm({ onClose }) {
         </div>
       </fieldset>
 
-      <div className="mt-7 flex flex-col-reverse gap-4 border-t border-line-soft pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[19rem] text-xs leading-relaxed text-muted">
-          Opens WhatsApp with your details. Nothing is sent until you press Send there.
-        </p>
-        <button type="submit" disabled={busy} className={buttonClass({ variant: 'primary', size: 'lg', className: 'w-full sm:w-auto' })}>
-          {busy ? (
-            <>
-              <LoaderCircle size={17} className="animate-spin" aria-hidden="true" /> Preparing…
-            </>
-          ) : (
-            <>
-              <WhatsAppIcon size={17} /> Continue to WhatsApp
-            </>
-          )}
+      <div className="mt-7 border-t border-line-soft pt-5">
+        <button type="submit" className={buttonClass({ variant: 'primary', size: 'lg', className: 'w-full' })}>
+          Submit
         </button>
       </div>
-      <p className="sr-only" aria-live="polite">
-        {busy ? 'Preparing your WhatsApp message' : ''}
-      </p>
     </form>
   )
 }
