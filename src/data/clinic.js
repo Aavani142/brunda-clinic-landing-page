@@ -21,7 +21,7 @@ export const clinic = {
   // Opens chat with a starter message so ad visitors don't face an empty box.
   whatsappLink:
     'https://wa.me/919632371211?text=' +
-    encodeURIComponent('Hello Brunda Clinic, I would like to book an appointment.'),
+    encodeURIComponent('Hello Brunda Clinic, I would like to book an orthopaedic appointment.'),
   // Number behind the clinic's own wa.me links — used for pre-filled enquiries.
   whatsappNumber: '919632371211',
 
@@ -71,8 +71,8 @@ export const fullAddress = (a = clinic.address) =>
   `${a.street}, ${a.area}, ${a.city}, ${a.state} ${a.pin}`
 
 export const navLinks = [
-  { href: '#specialities', label: 'Specialities' },
-  { href: '#doctors', label: 'Doctors' },
+  { href: '#about', label: 'Conditions' },
+  { href: '#doctors', label: 'Doctor' },
   { href: '#treatments', label: 'Treatments' },
   { href: '#clinic', label: 'The Clinic' },
   { href: '#faq', label: 'FAQ' },

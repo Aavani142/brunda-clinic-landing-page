@@ -4,12 +4,10 @@ import Reveal from '../components/Reveal'
 
 // Facilities as listed on brundasclinic.com/about-us
 const facilities = [
-  'ENT & orthopaedic specialists',
-  'Diagnostic facilities, including ENT endoscopy',
-  'Minimally invasive surgical procedures',
-  'Pediatric ENT & orthopaedic care',
-  'Hearing & audiology services',
+  'Consultant orthopaedic surgeon',
+  'Minimally invasive (keyhole) procedures',
   'Arthroscopy & joint replacement support',
+  'Pediatric orthopaedic care',
   'Rehabilitation & post-treatment care',
   'Personalised patient care plans',
 ]
@@ -23,9 +21,9 @@ const photos = [
     sizes: '(min-width: 768px) 60vw, 100vw',
   },
   {
-    image: images.endoscopyRoom,
-    alt: 'ENT procedure room with an endoscopy tower and examination chair',
-    caption: 'ENT examination & endoscopy',
+    image: images.anatomy,
+    alt: 'Anatomical models of the knee, spine and pelvis at Brunda clinic',
+    caption: 'Patient education',
     className: 'col-span-3 md:col-span-2 aspect-[4/3]',
     sizes: '(min-width: 768px) 30vw, 50vw',
   },
@@ -38,7 +36,7 @@ const photos = [
   },
   {
     image: images.lounge,
-    alt: 'Patient waiting lounge with sofa and the clinic’s list of ENT and orthopaedic services on the wall',
+    alt: 'Patient waiting lounge with sofa at Brunda clinic',
     caption: 'Patient lounge',
     className: 'col-span-6 md:col-span-3 aspect-[16/10]',
     sizes: '(min-width: 768px) 45vw, 100vw',
@@ -63,8 +61,8 @@ export default function Facilities() {
               A clinic built around consultation
             </h2>
             <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-muted">
-              The Vijayanagar centre has a reception and patient lounge, separate consultation rooms, and an ENT
-              examination room equipped for endoscopy.
+              The Vijayanagar centre has a reception and patient lounge and separate consultation rooms, so every
+              visit starts with an unhurried examination.
             </p>
           </Reveal>
           <Reveal delay={0.06} className="lg:col-span-7 lg:pt-12">

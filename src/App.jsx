@@ -3,7 +3,7 @@ import { MotionConfig } from 'framer-motion'
 import { AppointmentProvider } from './components/appointment/AppointmentContext'
 import Navbar from './components/Navbar'
 import FloatingContact from './components/FloatingContact'
-import Hero, { SpecialityIndex } from './sections/Hero'
+import Hero from './sections/Hero'
 import About from './sections/About'
 import Doctors from './sections/Doctors'
 import Treatments from './sections/Treatments'
@@ -17,7 +17,7 @@ import Footer from './sections/Footer'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [treatmentTab, setTreatmentTab] = useState('ent')
+  const [treatmentTab, setTreatmentTab] = useState('ortho')
 
   return (
     <MotionConfig reducedMotion="user">
@@ -31,8 +31,7 @@ export default function App() {
         <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
         <main id="main">
           <Hero />
-          <SpecialityIndex onSelectSpeciality={setTreatmentTab} />
-          <About onSelectSpeciality={setTreatmentTab} />
+          <About />
           <Doctors />
           <Treatments activeTab={treatmentTab} setActiveTab={setTreatmentTab} />
           <WhyBrunda />

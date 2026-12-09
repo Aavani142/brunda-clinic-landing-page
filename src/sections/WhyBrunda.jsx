@@ -4,24 +4,24 @@ import Reveal from '../components/Reveal'
 // Every point below is drawn from information published on brundasclinic.com.
 const reasons = [
   {
-    title: 'Trained at central institutes',
-    body: 'Dr. Meghana completed her MS ENT at VMMC & Safdarjung Hospital, New Delhi. Dr. Nagaraj trained in orthopaedics at AIIMS and served as Registrar at the Central Institute of Orthopaedics, Safdarjung Hospital.',
+    title: 'Trained at AIIMS',
+    body: 'Dr. Nagaraj trained in orthopaedics at AIIMS and served as Registrar at the Central Institute of Orthopaedics, Safdarjung Hospital, New Delhi.',
   },
   {
     title: 'Fellowship training in joints & arthroscopy',
     body: 'Arthroplasty and arthroscopy fellowships in the United Kingdom, Australia and India — FIKS (UK) and FIJR (Australia).',
   },
   {
-    title: 'ENT and orthopaedics under one roof',
-    body: 'Two specialities at a single address in Vijayanagar, so families can see the right specialist without crossing the city.',
+    title: 'Keyhole surgery & modern joint replacement',
+    body: 'Arthroscopy for the knee, shoulder and hip, and robotic or computer-assisted knee and hip replacement where suitable.',
   },
   {
     title: 'Diagnosis before treatment',
-    body: 'Diagnostic nasal and throat endoscopy is available in the clinic, and every treatment plan starts with a careful examination.',
+    body: 'Every plan starts with a careful examination, and all options — including non-surgical ones — are explained before treatment.',
   },
   {
     title: 'Care for children too',
-    body: 'Pediatric ENT care — including ear infections, tonsils, adenoids and foreign body removal — alongside pediatric orthopaedics and deformity correction.',
+    body: 'Pediatric orthopaedics, including growth-related conditions and deformity correction.',
   },
 ]
 

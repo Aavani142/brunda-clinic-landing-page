@@ -11,11 +11,11 @@ export default function Doctors() {
           <div>
             <p className="eyebrow text-teal-700">Our doctors</p>
             <h2 id="doctors-title" className="mt-4 max-w-2xl text-[2.2rem] leading-[1.1] text-navy-900 sm:text-5xl">
-              Meet the surgeons behind your care
+              Meet your orthopaedic surgeon
             </h2>
           </div>
           <p className="max-w-sm text-[0.9375rem] leading-relaxed text-muted">
-            Both doctors consult at the Vijayanagar clinic. Their training and areas of focus are listed below.
+            Dr. Nagaraj M consults at the Vijayanagar clinic, Monday to Saturday, 6:00 PM – 9:00 PM.
           </p>
         </Reveal>
 
@@ -91,7 +91,7 @@ export default function Doctors() {
                   </div>
 
                   <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <AppointmentButton prefill={{ speciality: d.speciality }}>
+                    <AppointmentButton>
                       Book with {d.shortName}
                     </AppointmentButton>
                     <span className="text-sm text-muted">{d.experience}</span>

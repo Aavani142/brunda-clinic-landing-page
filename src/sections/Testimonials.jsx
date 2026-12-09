@@ -28,7 +28,7 @@ export default function Testimonials() {
         </div>
 
         <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-16">
-          <Reveal as="figure" className="lg:col-span-6">
+          <Reveal as="figure" className={rest.length ? 'lg:col-span-6' : 'lg:col-span-10'}>
             <span className="block font-serif text-[5rem] leading-[0.6] text-teal-600" aria-hidden="true">
               “
             </span>
@@ -42,6 +42,7 @@ export default function Testimonials() {
             </figcaption>
           </Reveal>
 
+          {rest.length > 0 && (
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-6">
             {rest.map((t, i) => (
               <Reveal as="li" key={t.name} delay={i * 0.04} className="border-t border-line py-6">
@@ -55,6 +56,7 @@ export default function Testimonials() {
               </Reveal>
             ))}
           </ul>
+          )}
         </div>
         <p className="mt-10 text-xs text-muted">
           Excerpts from reviews shared by patients. Individual experiences vary.

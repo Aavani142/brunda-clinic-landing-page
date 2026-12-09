@@ -1,73 +1,7 @@
-// Treatments as listed on brundasclinic.com/our-services/ent-services and
-// /our-services/orthopaedic-services, grouped for easier scanning.
+// Treatments as listed on brundasclinic.com/our-services/orthopaedic-services, grouped for easier scanning.
 // Descriptions are concise, patient-friendly and make no outcome claims.
 
 export const specialities = [
-  {
-    id: 'ent',
-    value: 'ENT',
-    name: 'ENT',
-    longName: 'Ear, Nose & Throat',
-    doctor: 'Dr. Meghana Janardhan',
-    groups: [
-      {
-        title: 'Ear & balance',
-        items: [
-          {
-            name: 'Micro Ear Surgery',
-            desc: 'Microscope-guided ear surgery for chronic ear infections and some types of hearing loss.',
-          },
-          {
-            name: 'Vertigo Treatment',
-            desc: 'Evaluation and treatment of dizziness, imbalance and inner-ear disorders.',
-          },
-        ],
-      },
-      {
-        title: 'Nose & sinus',
-        items: [
-          {
-            name: 'Sinus & Allergy Treatment',
-            desc: 'Diagnosis and care for sinusitis, nasal blockage and allergic conditions.',
-          },
-          {
-            name: 'ENT Endoscopy',
-            desc: 'Diagnostic nasal and throat endoscopy for a precise view of the problem.',
-          },
-        ],
-      },
-      {
-        title: 'Throat, voice, head & neck',
-        items: [
-          {
-            name: 'Head & Neck Disorders',
-            desc: 'Assessment and care for neck lumps, thyroid, salivary gland and throat conditions.',
-          },
-          {
-            name: 'Voice Disorders',
-            desc: 'Diagnosis and treatment for hoarseness, voice strain and vocal cord conditions.',
-          },
-          {
-            name: 'Adenotonsillectomy',
-            desc: 'Removal of tonsils and adenoids for recurrent infections or breathing problems.',
-          },
-        ],
-      },
-      {
-        title: 'Children & urgent care',
-        items: [
-          {
-            name: 'Pediatric ENT Care',
-            desc: 'ENT care for children, including infections, breathing and hearing problems.',
-          },
-          {
-            name: 'Foreign Body ENT Management',
-            desc: 'Careful removal of objects lodged in the ear, nose or throat.',
-          },
-        ],
-      },
-    ],
-  },
   {
     id: 'ortho',
     value: 'Orthopaedics',

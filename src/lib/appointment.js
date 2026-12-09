@@ -1,6 +1,6 @@
 import { clinic } from '../data/clinic'
 
-export const SPECIALITY_OPTIONS = ['ENT', 'Orthopaedics']
+export const SPECIALITY_OPTIONS = ['Orthopaedics']
 
 export const LIMITS = { name: 80, email: 120, treatment: 120, message: 500 }
 
@@ -57,7 +57,7 @@ export function validateField(field, values) {
       if (v.length > LIMITS.email || !EMAIL_RE.test(v)) return 'Please enter a valid email address, or leave it blank.'
       return ''
     case 'speciality':
-      if (!SPECIALITY_OPTIONS.includes(v)) return 'Please choose ENT or Orthopaedics.'
+      if (!SPECIALITY_OPTIONS.includes(v)) return 'Please choose a speciality.'
       return ''
     case 'treatment':
       if (v && v.length > LIMITS.treatment) return `Please keep this under ${LIMITS.treatment} characters.`
@@ -93,7 +93,7 @@ export function buildWhatsAppMessage(values) {
   const lines = [
     `Hello ${clinic.shortName} Clinic,`,
     '',
-    'I would like to enquire about an appointment.',
+    'I would like to enquire about an orthopaedic appointment.',
     '',
     `Patient Name: ${clean(values.name)}`,
     `Phone Number: ${phone ? formatIndianMobile(phone) : clean(values.phone)}`,

@@ -32,14 +32,15 @@ export default function Treatments({ activeTab, setActiveTab }) {
           <div className="lg:col-span-7">
             <p className="eyebrow text-teal-700">Treatments &amp; services</p>
             <h2 id="treatments-title" className="mt-4 text-[2.2rem] leading-[1.1] text-navy-900 sm:text-5xl">
-              What we treat
+              Orthopaedic treatments
             </h2>
             <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
-              An overview of the conditions and procedures handled by Brunda’s specialists. Your doctor will explain
+              An overview of the conditions and procedures handled by Dr. Nagaraj M. Your doctor will explain
               which options suit you after an examination.
             </p>
           </div>
 
+          {specialities.length > 1 && (
           <div
             role="tablist"
             aria-label="Choose a speciality"
@@ -70,15 +71,12 @@ export default function Treatments({ activeTab, setActiveTab }) {
               )
             })}
           </div>
+          )}
         </Reveal>
 
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current.id}
-            role="tabpanel"
-            id={`panel-${current.id}`}
-            aria-labelledby={`tab-${current.id}`}
-            tabIndex={0}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -103,7 +101,7 @@ export default function Treatments({ activeTab, setActiveTab }) {
                         <button
                           type="button"
                           aria-haspopup="dialog"
-                          onClick={() => openAppointment({ speciality: current.value, treatment: t.name })}
+                          onClick={() => openAppointment()}
                           className="group flex w-full items-start justify-between gap-4 py-5 text-left"
                         >
                           <span>
@@ -133,8 +131,8 @@ export default function Treatments({ activeTab, setActiveTab }) {
                   Book a consultation with {current.doctor} — diagnosis comes first.
                 </p>
               </div>
-              <AppointmentButton prefill={{ speciality: current.value }} className="shrink-0">
-                Book {current.name === 'ENT' ? 'an ENT' : 'an orthopaedic'} consultation
+              <AppointmentButton className="shrink-0">
+                Book an orthopaedic consultation
               </AppointmentButton>
             </div>
           </motion.div>

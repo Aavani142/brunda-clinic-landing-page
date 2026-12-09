@@ -13,8 +13,8 @@ export default function Footer() {
             <p className="font-serif text-[2rem] leading-none text-white">Brunda</p>
             <p className="eyebrow mt-2 text-teal-300">Advanced Orthopaedics &amp; ENT Centre</p>
             <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed">
-              Specialist ENT and orthopaedic care in Vijayanagar, Bengaluru — with Dr. Meghana Janardhan (ENT) and
-              Dr. Nagaraj M (Orthopaedics).
+              Specialist orthopaedic care in Vijayanagar, Bengaluru — knee, hip, shoulder and spine, sports injuries
+              and fractures, with Dr. Nagaraj M.
             </p>
             <ul className="mt-6 flex gap-2" aria-label="Social media">
               {clinic.socials.map((s) => {
