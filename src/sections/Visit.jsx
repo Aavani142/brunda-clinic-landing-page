@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { clinic } from '../data/clinic'
-import { WhatsAppIcon } from '../components/BrandIcons'
 import Reveal from '../components/Reveal'
 
 /** Defers the Google Maps iframe until the section is near the viewport. */
@@ -41,10 +40,10 @@ function LazyMap() {
 export default function Visit() {
   const a = clinic.address
   return (
-    <section id="visit" aria-labelledby="visit-title" className="bg-white py-20 sm:py-24 lg:py-28">
+    <section id="visit" aria-labelledby="visit-title" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <Reveal>
-          <p className="eyebrow text-teal-700">Visit the clinic</p>
+          <p className="eyebrow">Visit the clinic</p>
           <h2 id="visit-title" className="mt-4 max-w-3xl text-[2.2rem] leading-[1.1] text-navy-900 sm:text-5xl">
             Find us in MC Layout, Vijayanagar
           </h2>
@@ -57,8 +56,7 @@ export default function Visit() {
 
           <div className="order-1 divide-y divide-line-soft lg:order-2 lg:col-span-5">
             <div className="p-6 sm:p-8">
-              <h3 className="eyebrow flex items-center gap-2 text-navy-900/55">
-                <MapPin size={14} aria-hidden="true" /> Address
+              <h3 className="eyebrow flex items-center gap-2 text-ink/50"> Address
               </h3>
               <address className="mt-3 text-[1.0625rem] not-italic leading-relaxed text-navy-900">
                 {clinic.name}
@@ -82,7 +80,7 @@ export default function Visit() {
             </div>
 
             <div className="p-6 sm:p-8">
-              <h3 className="eyebrow text-navy-900/55">Consultation hours</h3>
+              <h3 className="eyebrow text-ink/50">Consultation hours</h3>
               <table className="mt-3 w-full text-[0.9375rem]">
                 <caption className="sr-only">Clinic consultation hours</caption>
                 <tbody>
@@ -102,7 +100,6 @@ export default function Visit() {
 
             <div className="grid gap-3 p-6 sm:p-8">
               <a href={clinic.phoneHref} className="flex items-center gap-3 text-[1.0625rem] font-medium text-navy-900 hover:text-teal-700">
-                <Phone size={17} aria-hidden="true" className="text-teal-700" />
                 {clinic.phoneDisplay}
               </a>
               <a
@@ -111,12 +108,10 @@ export default function Visit() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-[1.0625rem] font-medium text-navy-900 hover:text-teal-700"
               >
-                <WhatsAppIcon size={17} className="text-teal-700" />
                 WhatsApp the clinic
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <a href={`mailto:${clinic.email}`} className="flex items-center gap-3 break-all text-[1.0625rem] text-navy-900 hover:text-teal-700">
-                <Mail size={17} aria-hidden="true" className="shrink-0 text-teal-700" />
                 {clinic.email}
               </a>
             </div>

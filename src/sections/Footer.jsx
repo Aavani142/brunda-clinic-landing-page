@@ -6,12 +6,12 @@ const YEAR = new Date().getFullYear()
 export default function Footer() {
   const a = clinic.address
   return (
-    <footer className="bg-navy-950 pb-28 pt-16 text-white/70 sm:pb-12 lg:pt-20">
+    <footer className="mt-2 bg-navy-950 pb-28 pt-16 text-white/70 sm:mt-3 lg:pt-20">
       <div className="wrap">
         <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="font-serif text-[2rem] leading-none text-white">Brunda</p>
-            <p className="eyebrow mt-2 text-teal-300">Advanced Orthopaedics &amp; ENT Centre</p>
+            <p className="text-sm font-medium mt-2 text-teal-300">Advanced Orthopaedics &amp; ENT Centre</p>
             <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed">
               Specialist orthopaedic care in Vijayanagar, Bengaluru. Knee, hip, shoulder and spine, sports injuries
               and fractures, with Dr. Nagaraj M.
@@ -37,7 +37,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer" className="md:col-span-2">
-            <h2 className="eyebrow font-sans text-white/45">Explore</h2>
+            <h2 className="text-sm font-medium font-sans text-white/45">Explore</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               {navLinks.map((l) => (
                 <li key={l.href}>
@@ -51,7 +51,7 @@ export default function Footer() {
 
           <div className="md:col-span-5 md:grid md:grid-cols-2 md:gap-8">
             <div>
-              <h2 className="eyebrow font-sans text-white/45">Contact</h2>
+              <h2 className="text-sm font-medium font-sans text-white/45">Contact</h2>
               <address className="mt-4 space-y-2.5 text-[0.9375rem] not-italic leading-relaxed">
                 <p>
                   {a.street}, {a.area}, {a.city}, {a.state} {a.pin}
@@ -69,7 +69,7 @@ export default function Footer() {
               </address>
             </div>
             <div className="mt-10 md:mt-0">
-              <h2 className="eyebrow font-sans text-white/45">Hours</h2>
+              <h2 className="text-sm font-medium font-sans text-white/45">Hours</h2>
               <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
                 {clinic.hours.map((h) => (
                   <li key={h.days}>

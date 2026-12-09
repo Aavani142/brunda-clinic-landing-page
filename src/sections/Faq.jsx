@@ -8,7 +8,7 @@ import Reveal from '../components/Reveal'
 function Item({ q, a, open, onToggle }) {
   const id = useId()
   return (
-    <li className="mb-3 rounded-2xl bg-white px-5 shadow-[0_1px_2px_rgba(15,37,71,0.04)] ring-1 ring-line-soft sm:px-6">
+    <li className="mb-3 rounded-2xl bg-white px-5 shadow-[0_1px_2px_rgba(15,37,71,0.04)] sm:px-6">
       <h3 className="font-sans text-base tracking-normal">
         <button
           type="button"
@@ -21,7 +21,7 @@ function Item({ q, a, open, onToggle }) {
           {q}
           <span
             className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border transition-[transform,background-color,border-color] duration-300 ${
-              open ? 'rotate-45 border-navy-900 bg-navy-900 text-white' : 'border-line text-navy-900 group-hover:border-navy-900/50'
+              open ? 'rotate-45 border-brand bg-brand text-white' : 'border-line text-navy-900 group-hover:border-navy-900/50'
             }`}
             aria-hidden="true"
           >
@@ -52,7 +52,7 @@ function Item({ q, a, open, onToggle }) {
 export default function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-paper py-20 sm:py-24 lg:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="px-2 pt-2 sm:px-3 sm:pt-3"><div className="rounded-[2rem] bg-paper py-16 sm:rounded-[2.5rem] sm:py-20 lg:py-24">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow text-teal-700">FAQ</p>
@@ -75,6 +75,6 @@ export default function Faq() {
           </ul>
         </Reveal>
       </div>
-    </section>
+    </div></section>
   )
 }

@@ -52,7 +52,7 @@ const photos = [
 
 export default function Facilities() {
   return (
-    <section id="clinic" aria-labelledby="clinic-title" className="bg-white py-20 sm:py-24 lg:py-28">
+    <section id="clinic" aria-labelledby="clinic-title" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
@@ -70,7 +70,7 @@ export default function Facilities() {
             <ul className="mt-5 grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
               {facilities.map((f) => (
                 <li key={f} className="flex items-baseline gap-3 border-b border-line-soft py-3.5 text-[0.9375rem] text-navy-900">
-                  <span className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-teal-600" aria-hidden="true" />
+                  <span className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-ember" aria-hidden="true" />
                   {f}
                 </li>
               ))}
@@ -80,7 +80,7 @@ export default function Facilities() {
 
         <div className="mt-14 grid grid-cols-6 gap-3 sm:gap-4 lg:mt-20">
           {photos.map((p, i) => (
-            <Reveal as="figure" key={p.caption} delay={(i % 3) * 0.05} className={`group relative overflow-hidden rounded-2xl bg-paper ${p.className}`}>
+            <Reveal as="figure" key={p.caption} delay={(i % 3) * 0.05} className={`group relative overflow-hidden rounded-3xl bg-paper ${p.className}`}>
               <Img
                 image={p.image}
                 sizes={p.sizes}

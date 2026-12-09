@@ -27,7 +27,7 @@ function Field({ id, label, required, optional, error, hint, children }) {
         <span>
           {label}
           {required && (
-            <span className="ml-0.5 text-teal-700" aria-hidden="true">
+            <span className="ml-0.5 text-ink/40" aria-hidden="true">
               *
             </span>
           )}
@@ -128,7 +128,7 @@ export default function AppointmentForm({ onClose }) {
         <div className="flex items-start gap-3">
           <span
             className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full ${
-              opened ? 'bg-teal-700 text-white' : 'bg-teal-100 text-teal-800'
+              opened ? 'bg-brand text-white' : 'bg-paper text-ink'
             }`}
             aria-hidden="true"
           >

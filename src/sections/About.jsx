@@ -1,69 +1,55 @@
-import { Accessibility, Activity, Bone, Dumbbell, Footprints, Hand, PersonStanding, ShieldPlus } from 'lucide-react'
-import { images } from '../data/images'
-import Img from '../components/Img'
 import Reveal from '../components/Reveal'
-import AppointmentButton from '../components/appointment/AppointmentButton'
+import { useAppointment } from '../components/appointment/AppointmentContext'
 
 const conditions = [
-  { icon: Bone, label: 'Knee & hip pain' },
-  { icon: Activity, label: 'Ligament & meniscus tears' },
-  { icon: Hand, label: 'Shoulder injuries' },
-  { icon: Dumbbell, label: 'Sports injuries' },
-  { icon: ShieldPlus, label: 'Fractures' },
-  { icon: Accessibility, label: 'Arthritis' },
-  { icon: PersonStanding, label: 'Back & spine problems' },
-  { icon: Footprints, label: 'Heel & elbow pain' },
+  { title: 'Knee pain', body: 'Worn cartilage, arthritis or pain after an old injury.' },
+  { title: 'Ligament & meniscus tears', body: 'ACL, PCL and meniscus injuries from sport or a twist.' },
+  { title: 'Shoulder problems', body: 'Rotator cuff tears, stiffness or a shoulder that dislocates.' },
+  { title: 'Hip pain', body: 'Arthritis, impingement or difficulty walking.' },
+  { title: 'Sports injuries', body: 'Sprains, tears and getting back to play safely.' },
+  { title: 'Fractures', body: 'Broken bones, complex fractures and revision surgery.' },
+  { title: 'Back & spine', body: 'Disc problems, spinal deformity and spine injuries.' },
+  { title: 'Heel & elbow pain', body: 'Plantar fasciitis, tennis elbow and tendon overuse.' },
 ]
 
 export default function About() {
+  const { openAppointment } = useAppointment()
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-white py-20 sm:py-24 lg:py-28">
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <Reveal className="lg:col-span-5">
-          <div className="relative">
-            <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper shadow-[0_30px_60px_-34px_rgba(15,37,71,0.45)] sm:aspect-[4/3] lg:aspect-[4/5]">
-              <Img
-                image={images.consultation}
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                alt="Consultation room at Brunda clinic, Vijayanagar"
-                className="size-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 right-5 rounded-2xl bg-white px-5 py-4 shadow-[0_18px_40px_-18px_rgba(15,37,71,0.4)] sm:right-8">
-              <p className="text-xs text-muted">Consultations</p>
-              <p className="text-[0.9375rem] font-semibold text-navy-900">Mon – Sat, 6 – 9 PM</p>
-            </div>
-          </div>
-        </Reveal>
+    <section id="about" aria-labelledby="about-title" className="px-2 pt-2 sm:px-3 sm:pt-3">
+      <div className="rounded-[2rem] bg-paper py-16 sm:rounded-[2.5rem] sm:py-20 lg:py-24">
+        <div className="wrap">
+          <Reveal className="text-center">
+            <p className="eyebrow">Conditions</p>
+            <h2 id="about-title" className="mx-auto mt-4 max-w-2xl text-[2rem] leading-[1.1] text-ink sm:text-[2.75rem]">
+              What patients come to us with
+            </h2>
+          </Reveal>
 
-        <Reveal delay={0.06} className="lg:col-span-7">
-          <p className="eyebrow text-teal-700">Conditions we treat</p>
-          <h2 id="about-title" className="mt-3 text-[2rem] leading-[1.12] text-navy-900 sm:text-[2.6rem]">
-            Bone, joint &amp; spine care with a clear plan
-          </h2>
-          <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
-            Every visit starts with a careful examination. Dr. Nagaraj explains all your options, including
-            non-surgical ones, before treatment.
-          </p>
-
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {conditions.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex flex-col items-start gap-3 rounded-2xl bg-paper p-4 ring-1 ring-line-soft transition hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_16px_30px_-18px_rgba(31,91,216,0.45)]"
-              >
-                <span className="grid size-10 place-items-center rounded-xl bg-white text-teal-700 shadow-[0_6px_16px_-8px_rgba(31,91,216,0.45)]">
-                  <Icon size={19} aria-hidden="true" />
-                </span>
-                <span className="text-[0.875rem] font-semibold leading-snug text-navy-900">{label}</span>
-              </li>
+          <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {conditions.map((c, i) => (
+              <Reveal as="li" key={c.title} delay={(i % 4) * 0.04}>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => openAppointment()}
+                  className="group flex h-full w-full flex-col justify-between gap-8 rounded-3xl bg-white p-6 text-left transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)]"
+                >
+                  <span className="flex items-start justify-between gap-4">
+                    <span className="text-lg font-medium leading-snug tracking-[-0.02em] text-ink">{c.title}</span>
+                    <span
+                      aria-hidden="true"
+                      className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-ink transition group-hover:bg-brand group-hover:text-white"
+                    >
+                      ↗
+                    </span>
+                  </span>
+                  <span className="text-[0.875rem] leading-relaxed text-ink/60">{c.body}</span>
+                  <span className="sr-only">Book a consultation for {c.title}</span>
+                </button>
+              </Reveal>
             ))}
           </ul>
-
-          <AppointmentButton size="lg" className="mt-8 max-sm:w-full">
-            Book a consultation
-          </AppointmentButton>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

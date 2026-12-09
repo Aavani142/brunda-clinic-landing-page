@@ -5,11 +5,11 @@ import AppointmentButton from '../components/appointment/AppointmentButton'
 
 export default function Doctors() {
   return (
-    <section id="doctors" aria-labelledby="doctors-title" className="bg-paper py-20 sm:py-24 lg:py-32">
+    <section id="doctors" aria-labelledby="doctors-title" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="wrap">
         <Reveal className="flex flex-col justify-between gap-6 border-b border-line pb-10 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow text-teal-700">Our doctors</p>
+            <p className="eyebrow text-teal-700">Your doctor</p>
             <h2 id="doctors-title" className="mt-4 max-w-2xl text-[2.2rem] leading-[1.1] text-navy-900 sm:text-5xl">
               Meet your orthopaedic surgeon
             </h2>
@@ -30,7 +30,7 @@ export default function Doctors() {
               >
                 <Reveal className={`md:col-span-5 lg:col-span-4 ${flip ? 'md:order-2 md:col-start-8 lg:col-start-9' : ''}`}>
                   <div className="relative mx-auto max-w-sm md:max-w-none">
-                    <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-paper-2 shadow-[0_30px_60px_-34px_rgba(8,21,42,0.5)]">
+                    <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper">
                       <Img
                         image={d.image}
                         sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 90vw"
@@ -78,7 +78,7 @@ export default function Doctors() {
                       <ul className="mt-4 space-y-2.5">
                         {d.focus.map((f) => (
                           <li key={f} className="flex gap-3 text-[0.9375rem] leading-snug text-navy-900">
-                            <span className="mt-[0.6rem] h-px w-3 shrink-0 bg-teal-600" aria-hidden="true" />
+                            <span className="mt-[0.6rem] h-px w-3 shrink-0 bg-brand" aria-hidden="true" />
                             {f}
                           </li>
                         ))}

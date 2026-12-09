@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Clock, Menu, Phone, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { clinic, navLinks } from '../data/clinic'
 import { images } from '../data/images'
 import useScrolled from '../hooks/useScrolled'
@@ -48,24 +48,6 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Utility strip */}
-      <div className="hidden bg-navy-900 text-[0.8125rem] text-white/80 md:block">
-        <div className="wrap flex h-9 items-center justify-between">
-          <p className="flex items-center gap-2">
-            <Clock size={13} aria-hidden="true" className="text-teal-300" />
-            Consultations Mon – Sat, 6:00 PM – 9:00 PM
-            <span className="text-white/35" aria-hidden="true">
-              ·
-            </span>
-            Vijayanagar, Bengaluru
-          </p>
-          <a href={clinic.phoneHref} className="flex items-center gap-2 transition-colors hover:text-white">
-            <Phone size={13} aria-hidden="true" className="text-teal-300" />
-            {clinic.phoneDisplay}
-          </a>
-        </div>
-      </div>
-
       <div
         className={`border-b bg-white/95 backdrop-blur-md transition-[border-color,box-shadow] duration-300 supports-[backdrop-filter]:bg-white/85 ${
           scrolled || menuOpen ? 'border-line-soft shadow-[0_6px_24px_-18px_rgba(8,21,42,0.35)]' : 'border-transparent'
@@ -84,7 +66,7 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
                   <a
                     href={l.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative px-3 py-2 text-[0.9375rem] transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:bg-teal-600 after:transition-transform after:duration-300 ${
+                    className={`relative px-3 py-2 text-[0.9375rem] transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:bg-navy-900 after:transition-transform after:duration-300 ${
                       isActive
                         ? 'text-navy-900 after:scale-x-100'
                         : 'text-navy-900/70 after:scale-x-0 hover:text-navy-900'
@@ -100,9 +82,8 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
           <div className="flex items-center gap-2">
             <a
               href={clinic.phoneHref}
-              className="hidden items-center gap-2 px-3 text-[0.9375rem] font-medium text-navy-900 xl:flex"
+              className="hidden h-11 items-center rounded-full bg-paper px-5 text-[0.9375rem] font-medium text-navy-900 transition-colors hover:bg-paper-2 xl:flex"
             >
-              <Phone size={16} aria-hidden="true" className="text-teal-700" />
               {clinic.phoneDisplay}
             </a>
             <AppointmentButton className="max-sm:hidden" />
@@ -125,7 +106,7 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
         {menuOpen && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-white md:top-[calc(4.5rem+2.25rem)] lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-white lg:top-20 lg:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -151,7 +132,7 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
                   href={clinic.phoneHref}
                   className="flex h-13 items-center justify-center gap-2 rounded-lg border border-navy-900/25 font-medium text-navy-900"
                 >
-                  <Phone size={17} aria-hidden="true" /> Call {clinic.phoneDisplay}
+                  Call {clinic.phoneDisplay}
                 </a>
               </div>
               <p className="mt-8 text-sm text-muted">

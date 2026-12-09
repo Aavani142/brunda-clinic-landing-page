@@ -4,32 +4,34 @@
 /* ------------------------------------------------------------------
    Brunda design tokens
    Palette is derived from the clinic logo (navy figure, teal profile,
-   orange joint highlight): soft, light medical blues.
+   orange joint highlight). Brand colours from the logo: royal blue, teal, orange.
 ------------------------------------------------------------------- */
 @theme {
   --font-serif: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f2f7fe;
-  --color-paper-2: #e3eefc;
-  --color-line: #d8e4f3;
-  --color-line-soft: #e7eff9;
+  --color-paper: #f2f5fa;
+  --color-paper-2: #e6ecf5;
+  --color-line: #dde4ef;
+  --color-line-soft: #e8edf5;
 
-  --color-ink: #0f2547;
-  --color-muted: #5a6b85;
+  --color-ink: #10204a;
+  --color-muted: #5d6780;
 
-  --color-navy-950: #0a1b36;
-  --color-navy-900: #0f2547;
-  --color-navy-800: #163463;
-  --color-navy-700: #1f4a8a;
+  --color-navy-950: #0b1838;
+  --color-navy-900: #10204a;
+  --color-navy-800: #16306a;
+  --color-navy-700: #1b3f97;
 
-  --color-teal-800: #1a48b8;
-  --color-teal-700: #1f5bd8;
-  --color-teal-600: #2f6fe6;
-  --color-teal-300: #9cc2ff;
-  --color-teal-100: #e1edff;
+  --color-teal-800: #067480;
+  --color-teal-700: #08838f;
+  --color-teal-600: #0b97a4;
+  --color-teal-300: #7fd3da;
+  --color-teal-100: #e1f4f6;
 
-  --color-ember: #d9791f;
+  --color-ember: #f39200;
+  --color-brand: #1b3f97;
+  --color-brand-700: #142f75;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -48,16 +50,23 @@
 }
 
 @utility eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.06);
+  padding: 0.3rem 0.75rem;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
   letter-spacing: 0;
+  color: rgb(21 21 21 / 0.7) !important;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -74,8 +83,8 @@
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
   p {

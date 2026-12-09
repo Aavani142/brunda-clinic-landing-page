@@ -1,10 +1,10 @@
 // Shared button styles — used by <Button> and by links styled as buttons.
 const variants = {
   primary:
-    'bg-teal-700 text-white hover:bg-teal-800 border border-teal-700 hover:border-teal-800 shadow-[0_10px_24px_-12px_rgba(31,91,216,0.6)]',
+    'bg-brand text-white hover:bg-brand-700 border border-brand hover:border-brand-700',
   teal: 'bg-teal-700 text-white hover:bg-teal-800 border border-teal-700 hover:border-teal-800',
-  light: 'bg-white text-teal-800 hover:bg-paper border border-white hover:border-paper',
-  outline: 'bg-white text-teal-800 border border-teal-700/25 hover:border-teal-700 hover:bg-teal-100/40',
+  light: 'bg-white text-ink hover:bg-paper border border-white hover:border-paper',
+  outline: 'bg-white/70 text-ink border border-black/10 hover:border-black/25 hover:bg-white',
   'outline-light': 'bg-transparent text-white border border-white/30 hover:border-white hover:bg-white/5',
 }
 
@@ -16,7 +16,7 @@ const sizes = {
 
 export function buttonClass({ variant = 'primary', size = 'md', className = '' } = {}) {
   return [
-    'inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[0.01em]',
+    'inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[0.01em]',
     'transition-colors duration-200 ease-out-soft whitespace-nowrap select-none',
     'disabled:opacity-60 disabled:cursor-not-allowed',
     variants[variant],
