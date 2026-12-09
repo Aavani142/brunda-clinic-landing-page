@@ -9,7 +9,6 @@ import Doctors from './sections/Doctors'
 import Treatments from './sections/Treatments'
 import WhyBrunda from './sections/WhyBrunda'
 import Facilities from './sections/Facilities'
-import Testimonials from './sections/Testimonials'
 import Faq from './sections/Faq'
 import Visit from './sections/Visit'
 import FinalCta from './sections/FinalCta'
@@ -36,7 +35,6 @@ export default function App() {
           <Treatments activeTab={treatmentTab} setActiveTab={setTreatmentTab} />
           <WhyBrunda />
           <Facilities />
-          <Testimonials />
           <Faq />
           <Visit />
           <FinalCta />
