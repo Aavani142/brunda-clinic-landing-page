@@ -4,6 +4,7 @@ import { AppointmentProvider } from './components/appointment/AppointmentContext
 import Navbar from './components/Navbar'
 import FloatingContact from './components/FloatingContact'
 import Hero from './sections/Hero'
+import TrustStrip from './sections/TrustStrip'
 import About from './sections/About'
 import Doctors from './sections/Doctors'
 import Treatments from './sections/Treatments'
@@ -30,6 +31,7 @@ export default function App() {
         <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
         <main id="main">
           <Hero />
+          <TrustStrip />
           <About />
           <Doctors />
           <Treatments activeTab={treatmentTab} setActiveTab={setTreatmentTab} />

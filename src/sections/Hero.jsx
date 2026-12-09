@@ -15,7 +15,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative flex h-[calc(100svh-4.5rem)] min-h-[30rem] flex-col overflow-hidden md:h-[calc(100svh-6.75rem)] lg:h-[calc(100svh-7.25rem)] lg:min-h-[32rem]"
+      className="relative flex h-[calc(100svh-8.875rem)] min-h-[28rem] sm:h-[calc(100svh-4.5rem)] sm:min-h-[30rem] flex-col overflow-hidden md:h-[calc(100svh-6.75rem)] lg:h-[calc(100svh-7.25rem)] lg:min-h-[32rem]"
     >
       <div className="wrap grid min-h-0 flex-1 grid-rows-[auto_1fr] gap-[2.5svh] pb-[2.5svh] pt-[3svh] lg:grid-cols-12 lg:grid-rows-1 lg:gap-12 lg:py-[5svh]">
         {/* Copy */}
