@@ -10,7 +10,7 @@ export const faqs = [
   },
   {
     q: 'Who will I see?',
-    a: 'You will be seen by Dr. Nagaraj M, Consultant Orthopaedic Surgeon — MS (Orthopaedics) from AIIMS, with fellowships in joint replacement and arthroscopy from the UK (FIKS) and Australia (FIJR).',
+    a: 'You will be seen by Dr. Nagaraj M, Consultant Orthopaedic Surgeon, MS (Orthopaedics) from AIIMS, with fellowships in joint replacement and arthroscopy from the UK (FIKS) and Australia (FIJR).',
   },
   {
     q: 'What problems can I come in for?',

@@ -25,8 +25,7 @@ export default function Treatments() {
             Orthopaedic treatments
           </h2>
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-muted">
-            Conditions and procedures handled by Dr. Nagaraj M. Tap any treatment to enquire — the doctor will
-            explain which options suit you after an examination.
+            Conditions and procedures handled by Dr. Nagaraj M. Tap any treatment to enquire.
           </p>
         </Reveal>
 
@@ -76,7 +75,7 @@ export default function Treatments() {
             <div>
               <p className="font-serif text-[1.75rem] leading-tight">Not sure which treatment you need?</p>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/70">
-                Book a consultation with Dr. Nagaraj M — diagnosis comes first.
+                Book a consultation with Dr. Nagaraj M. Diagnosis comes first.
               </p>
             </div>
             <AppointmentButton variant="light" size="lg" className="mt-8 w-full">

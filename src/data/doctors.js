@@ -20,7 +20,7 @@ export const doctors = [
       { label: 'MBBS', detail: 'Mysore Medical College & Research Institute, Mysuru' },
       { label: 'MS Orthopaedics', detail: 'AIIMS' },
       { label: 'Registrar', detail: 'Central Institute of Orthopaedics, Safdarjung Hospital, New Delhi' },
-      { label: 'Fellowships', detail: 'Arthroplasty & arthroscopy — United Kingdom, Australia & India' },
+      { label: 'Fellowships', detail: 'Arthroplasty & arthroscopy: United Kingdom, Australia & India' },
     ],
     focus: [
       'Hip & knee replacement',

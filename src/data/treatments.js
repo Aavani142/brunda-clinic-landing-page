@@ -16,7 +16,7 @@ export const specialities = [
           { name: 'ACL Repair / Reconstruction', desc: 'Repair or reconstruction of the anterior cruciate ligament of the knee.' },
           { name: 'PCL Repair / Reconstruction', desc: 'Repair or reconstruction of the posterior cruciate ligament of the knee.' },
           { name: 'Cruciate Ligament Reconstruction (Artificial Graft)', desc: 'Ligament reconstruction using a synthetic graft, where suitable.' },
-          { name: 'Meniscus Repair', desc: 'Arthroscopic repair of a torn meniscus — the knee’s cushioning cartilage.' },
+          { name: 'Meniscus Repair', desc: 'Arthroscopic repair of a torn meniscus, the knee’s cushioning cartilage.' },
           { name: 'Meniscal Root Repair / Reconstruction', desc: 'Re-attaching or rebuilding a meniscus torn at its root.' },
           { name: 'Meniscus Transplant', desc: 'Replacing a damaged or missing meniscus with a donor graft.' },
           { name: 'Rotator Cuff Repair', desc: 'Arthroscopic repair of torn shoulder tendons.' },

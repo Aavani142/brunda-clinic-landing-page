@@ -148,7 +148,7 @@ export default function AppointmentForm({ onClose }) {
               ) : (
                 <>
                   We’ll open WhatsApp with the message below already written. <strong className="font-semibold text-navy-900">You
-                  will need to press Send in WhatsApp</strong> to submit it. This is an enquiry — the clinic will confirm your
+                  will need to press Send in WhatsApp</strong> to submit it. This is an enquiry. The clinic will confirm your
                   appointment time in reply.
                 </>
               )}
@@ -202,7 +202,7 @@ export default function AppointmentForm({ onClose }) {
         </div>
         {copied === 'failed' && (
           <p className="mt-3 text-[0.8125rem] text-red-800" role="alert">
-            Couldn’t copy automatically — please select the message above and copy it manually.
+            Couldn’t copy automatically. Please select the message above and copy it manually.
           </p>
         )}
         <p className="mt-6 border-t border-line-soft pt-4 text-[0.8125rem] text-muted">
@@ -223,7 +223,7 @@ export default function AppointmentForm({ onClose }) {
           Something went wrong preparing your message
         </h3>
         <p className="mt-2 text-[0.9375rem] text-muted">
-          Please try again, or contact the clinic directly — we’re happy to help.
+          Please try again, or contact the clinic directly. We’re happy to help.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <button type="button" onClick={() => setStage('form')} className={buttonClass({ variant: 'primary', size: 'lg' })}>

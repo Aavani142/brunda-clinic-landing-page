@@ -133,15 +133,14 @@ export default function Navbar({ menuOpen, setMenuOpen }) {
           >
             <div className="wrap flex min-h-full flex-col pb-10 pt-4">
               <ul className="divide-y divide-line-soft border-b border-line-soft">
-                {navLinks.map((l, i) => (
+                {navLinks.map((l) => (
                   <li key={l.href}>
                     <a
                       href={l.href}
                       onClick={() => setMenuOpen(false)}
                       className="flex items-baseline gap-4 py-4 font-serif text-[1.65rem] text-navy-900"
                     >
-                      <span className="font-sans text-xs tabular-nums text-teal-700">0{i + 1}</span>
-                      {l.label}
+                                            {l.label}
                     </a>
                   </li>
                 ))}

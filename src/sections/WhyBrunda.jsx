@@ -12,7 +12,7 @@ const reasons = [
   {
     icon: Globe2,
     title: 'International fellowships',
-    body: 'Arthroplasty and arthroscopy fellowships in the UK, Australia and India — FIKS (UK) and FIJR (Australia).',
+    body: 'Arthroplasty and arthroscopy fellowships in the UK, Australia and India: FIKS (UK) and FIJR (Australia).',
   },
   {
     icon: Microscope,
@@ -22,7 +22,7 @@ const reasons = [
   {
     icon: Stethoscope,
     title: 'Diagnosis before treatment',
-    body: 'Every plan starts with a careful examination, and all options — including non-surgical ones — are explained first.',
+    body: 'Every plan starts with a careful examination, and all options, including non-surgical ones, are explained first.',
   },
   {
     icon: Baby,

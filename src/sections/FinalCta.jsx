@@ -21,7 +21,7 @@ export default function FinalCta() {
             Book a consultation at Brunda, Vijayanagar.
           </h2>
           <p className="mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-white/70">
-            Send an enquiry on WhatsApp or call during clinic hours — Monday to Saturday, 6:00 PM to 9:00 PM. The
+            Send an enquiry on WhatsApp or call during clinic hours, Monday to Saturday, 6:00 PM to 9:00 PM. The
             clinic will confirm your appointment time.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
